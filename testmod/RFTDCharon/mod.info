@@ -1,0 +1,5 @@
+name=Requiem of the Dead: Charon (step 1 test)
+id=RFTDCharon
+modversion=0.0.1
+description=Test mod for the Charon server bridge. Server calls Charon_hello once at start and prints the result. Not part of the bundle.
+pzversion=42

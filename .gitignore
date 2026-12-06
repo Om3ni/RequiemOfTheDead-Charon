@@ -1,0 +1,8 @@
+# Build output: rebuild with build.bat
+build/
+dist/
+*.class
+# Never commit game code or third-party decompiles
+*Decompiled*/
+PZ_*/
+*.zip
