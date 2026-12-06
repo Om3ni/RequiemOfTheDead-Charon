@@ -26,15 +26,36 @@ It does not change how the game plays. Gameplay stays in Lua.
 A client half (opt-in, for players who want first person through Viewpoint under our rules)
 is planned as a separate jar built from the same core. It will carry none of the server's fixes or doors.
 
-## Build
+## Build and check
 
-Needs JDK 25. Run `build.bat`; it compiles against the pinned 42.22.2 game jar
-(default `..\RequiemoftheDead\PZ_Jar_42.22.2-3d39148846\projectzomboid.jar`, override with `GAMEJAR`)
-and writes `dist\Charon.jar`.
+Needs JDK 25. Both scripts use the pinned 42.22.2 game jar
+(default `..\RequiemoftheDead\PZ_Jar_42.22.2-3d39148846\projectzomboid.jar`, override with `GAMEJAR`).
+
+- `test.bat` runs the offline checks (`test/rftd/charon/CharonChecks.java`): the approved list,
+  the build hash, and that each patch applies to the real game class and refuses a wrong one.
+- `build.bat` writes `dist\Charon.jar`.
+
+## Approving a game build
+
+`resources/approved-builds.txt` lists the SHA-256 of every `projectzomboid.jar` Charon has been
+checked against. On any other jar Charon patches nothing and its console line prints the new
+jar's hash. To approve: re-check every patch against the new game code, run `test.bat` with
+`GAMEJAR` pointing at the new jar, add the hash line, rebuild, and release.
+
+## For our Lua mods
+
+Lua never calls Charon's globals directly. Core's `RDCharon.has("<feature>")` (main repo,
+`RFTDCore/.../server/RDCharon.lua`) answers true only when Charon is loaded and that feature is
+on; `RDCharon.report()` returns Charon's report or nil. Current features:
+
+| Feature | What it does |
+| --- | --- |
+| `lua-bridge` | Registers Charon's Lua functions (`Charon_has`, `Charon_report`, `Charon_hello`). |
 
 ## Status
 
 - Step 1 (agent attaches, registers a Lua function, headless server holds body mesh, skeleton and
   animations): passed on the Mosaic test server, 2026-12-06. Test steps in `STEP1.md`,
   test mod in `testmod/`.
-- Next: the safety switch (build check, per-patch check, Core's availability question).
+- Step 2, the safety switch (build check, per-patch check, `Charon_has`/`Charon_report`, Core's
+  `RDCharon`): built 2026-12-06, offline checks pass; awaiting a Mosaic run (`STEP2.md`).

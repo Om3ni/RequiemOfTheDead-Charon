@@ -20,5 +20,5 @@ if not exist "%JDK25%\bin\javac.exe" (
 if exist "%OUT%" rmdir /s /q "%OUT%"
 mkdir "%OUT%"
 "%JDK25%\bin\javac" --release 25 -Xlint:all -cp "%GAMEJAR%" -d "%OUT%" "%~dp0src\rftd\charon\*.java" || exit /b 1
-"%JDK25%\bin\jar" --create --file "%~dp0dist\Charon.jar" --manifest "%~dp0manifest.txt" -C "%OUT%" . || exit /b 1
+"%JDK25%\bin\jar" --create --file "%~dp0dist\Charon.jar" --manifest "%~dp0manifest.txt" -C "%OUT%" . -C "%~dp0resources" . || exit /b 1
 echo Built %~dp0dist\Charon.jar

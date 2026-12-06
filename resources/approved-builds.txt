@@ -1,0 +1,5 @@
+# Game builds Charon has been checked against. One per line: <sha256 of projectzomboid.jar> <label>
+# Charon patches nothing on a build not listed here; the server runs as vanilla and the
+# log prints the unknown jar's SHA-256. To approve a new build: re-check every patch against
+# the new game code, add the line, rebuild, and release.
+3c4a7c5f149d784758c6fb5f8fa85f3a21d572e38bc081400e89035f8120d287 42.22.2-3d39148846

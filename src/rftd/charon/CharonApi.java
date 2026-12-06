@@ -15,6 +15,21 @@ import zombie.core.skinnedmodel.model.SkinningData;
 public final class CharonApi {
 
     /**
+     * True when the named Charon feature is on. Lua should not call this directly: use Core's
+     * RDCharon.has(name), which also answers false when Charon is absent altogether.
+     */
+    @LuaMethod(name = "Charon_has", global = true)
+    public boolean has(String feature) {
+        return feature != null && Patches.isOn(feature);
+    }
+
+    /** The build check and every feature's state, one per line, for staff and logs. */
+    @LuaMethod(name = "Charon_report", global = true)
+    public String report() {
+        return Patches.report();
+    }
+
+    /**
      * Step 1 check. Besides "Charon is alive", it reports what Effigy will depend on:
      * that the headless server really has the body mesh, skeleton and animation clips
      * in memory (GameServer.java:1425-1427 -> ModelManager.create, noOpenGL = true).
