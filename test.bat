@@ -15,5 +15,11 @@ if not exist "%GAMEJAR%" (
 )
 if exist "%OUT%" rmdir /s /q "%OUT%"
 mkdir "%OUT%"
-"%JDK25%\bin\javac" --release 25 -Xlint:all -cp "%GAMEJAR%" -d "%OUT%" "%~dp0src\rftd\charon\*.java" "%~dp0test\rftd\charon\*.java" || exit /b 1
+rem Replaced 2026-12-06: the Java launcher on Windows does not expand a wildcard inside quotes,
+rem so javac got the literal "...\*.java" and failed with "Invalid filename".
+rem "%JDK25%\bin\javac" --release 25 -Xlint:all -cp "%GAMEJAR%" -d "%OUT%" "%~dp0src\rftd\charon\*.java" "%~dp0test\rftd\charon\*.java" || exit /b 1
+rem Sources are passed unquoted and repo-relative (no spaces) so the launcher expands them.
+rem setlocal restores the caller's current directory when this script ends.
+cd /d "%~dp0"
+"%JDK25%\bin\javac" --release 25 -Xlint:all -cp "%GAMEJAR%" -d "%OUT%" src\rftd\charon\*.java test\rftd\charon\*.java || exit /b 1
 "%JDK25%\bin\java" -cp "%OUT%;%GAMEJAR%;%~dp0resources" rftd.charon.CharonChecks "%GAMEJAR%"
