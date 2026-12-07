@@ -58,4 +58,5 @@ on; `RDCharon.report()` returns Charon's report or nil. Current features:
   animations): passed on the Mosaic test server, 2026-12-06. Test steps in `STEP1.md`,
   test mod in `testmod/`.
 - Step 2, the safety switch (build check, per-patch check, `Charon_has`/`Charon_report`, Core's
-  `RDCharon`): built 2026-12-06, offline checks pass; awaiting a Mosaic run (`STEP2.md`).
+  `RDCharon`): passed on the Mosaic test server, 2026-12-06, with and without the agent.
+  Console lines recorded in `STEP2.md`.

@@ -94,6 +94,39 @@ Remove-Item Env:GAMEJAR
 
 ## 5. Running on Mosaic
 
+### Core on Mosaic (the testing Workshop item)
+
+Mosaic loads the mods from the unlisted testing item **3848924691** (`WorkshopItems=` in
+`C:\Mosaic\pzdata\Server\MDS.ini`, which never needs changing). A test deploy updates that item;
+Mosaic picks it up on its next start. A live deploy parks the testing folder in
+`%USERPROFILE%\Zomboid\Workshop-parked` instead of deleting it, so the item id survives.
+Run these from the main repo:
+
+```powershell
+cd C:\VSCodeProjects\RequiemoftheDead
+
+# Rehearse a test deploy: builds into a temp folder, changes nothing, says what it would do
+python "tools\Deploy Tools\deploy-workshop-testing.py" --dry-run
+
+# Test deploy: stage RoTD-Testing and push it to the testing item (asks before pushing)
+python "tools\Deploy Tools\deploy-workshop-testing.py"
+
+# Live deploy (the public item 3772176444); same --dry-run rehearsal works here
+python "tools\Deploy Tools\deploy-workshop.py"
+
+# Which testing item is on record (staged, or parked after a live deploy)
+Select-String -Path "$env:USERPROFILE\Zomboid\Workshop\RoTD-Testing\workshop.txt","$env:USERPROFILE\Zomboid\Workshop-parked\RoTD-Testing\workshop.txt" -Pattern '^id=' -ErrorAction SilentlyContinue
+```
+
+Only if no folder records an id (first run after this change, or the folders were deleted by
+hand), adopt the existing item once instead of creating a new one:
+
+```powershell
+python "tools\Deploy Tools\deploy-workshop-testing.py" --item-id 3848924691
+```
+
+### Charon on Mosaic
+
 Stop the server first. Every step here changes the test server, never live.
 
 ```powershell
@@ -103,8 +136,9 @@ Copy-Item .\dist\Charon.jar C:\Mosaic\ProjectZomboidDedicatedServer\Charon.jar
 # Copy the test mod into the server's mods folder
 Copy-Item .\testmod\RFTDCharon C:\Mosaic\pzdata\mods\ -Recurse -Force
 
-# Add the test mod: append ;\RFTDCharon to the end of the Mods= line
-code C:\Mosaic\pzdata\Server\MDS.ini
+# Add the test mod: in Mosaic's Mods tab, add RFTDCharon to the mod list.
+# Mosaic rewrites Mods= in C:\Mosaic\pzdata\Server\MDS.ini every time it starts the server,
+# so a hand edit to that line is lost (seen 2026-12-06).
 
 # Turn Charon on: add -javaagent:Charon.jar right after ".\jre64\bin\java.exe"
 #   ".\jre64\bin\java.exe" -javaagent:Charon.jar -Djava.awt.headless=true ...rest unchanged...
@@ -112,8 +146,11 @@ code C:\Mosaic\pzdata\Server\MDS.ini
 code C:\Mosaic\ProjectZomboidDedicatedServer\StartServer64.bat
 ```
 
-Start the server from Mosaic. The first `[Charon]` lines print only in the console window,
-before the game's log begins. Everything after that is in the log:
+Start the server from Mosaic. Charon's first lines (`agent started`, `game build approved`,
+`on: lua-bridge`) print before the game starts copying output into its log
+(`GameServer.java:461-468`), and Mosaic does not show the raw console, so they are not visible
+there. The log still proves them: `agents=1` on the `version=` line means the agent loaded, and
+the `report:` and `[RFTDCore] Charon:` lines show the build check and each feature's state.
 
 ```powershell
 # Follow the log live (Ctrl+C to stop)
@@ -136,8 +173,7 @@ Stop the server first.
 # Remove -javaagent:Charon.jar from the start line
 code C:\Mosaic\ProjectZomboidDedicatedServer\StartServer64.bat
 
-# Remove ;\RFTDCharon from the Mods= line
-code C:\Mosaic\pzdata\Server\MDS.ini
+# Remove RFTDCharon from the mod list in Mosaic's Mods tab
 
 # Delete the test mod and the jar
 Remove-Item C:\Mosaic\pzdata\mods\RFTDCharon -Recurse -Force
