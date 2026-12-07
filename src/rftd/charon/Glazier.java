@@ -60,6 +60,10 @@ import zombie.iso.sprite.IsoSpriteManager;
  * The call site itself is outside this boundary (STEP3.md section 5, TODO.md): this class must
  * link and initialize without failing, so it has no static initializer and touches game classes
  * only inside the guarded method bodies.
+ * That same IsoWorld.java:1510-1522 pass already builds the game's own maps from variant tile back 
+ * to closed tile: CellLoader.smashedWindowSpriteMap and glassRemovedWindowSpriteMap. It has no open 
+ * map. So the engine already treats these tiles as the same window, and Glazier just teaches 
+ * SpriteConfig the same thing, now including the open tile.
  */
 public final class Glazier {
     /** Tiles that gained at least one variant this run. Main thread only (see above). */
