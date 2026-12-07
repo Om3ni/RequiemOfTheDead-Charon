@@ -133,10 +133,14 @@ Stop the server first. Every step here changes the test server, never live.
 # Copy the built jar to the server
 Copy-Item .\dist\Charon.jar C:\Mosaic\ProjectZomboidDedicatedServer\Charon.jar
 
-# Copy the test mod into the server's mods folder
+# OPTIONAL, server-log checks only: the test mod RFTDCharon (STEP1/STEP2 Lua checks).
+# It exists only on the server, so while it is in the mod list NO CLIENT CAN JOIN
+# ("Mod ... is not installed [ModID: RFTDCharon]", seen 2026-12-07). Leave it out of any
+# test where you play; Core's [RFTDCore] Charon: line already reports every feature's state.
 Copy-Item .\testmod\RFTDCharon C:\Mosaic\pzdata\mods\ -Recurse -Force
 
 # Add the test mod: in Mosaic's Mods tab, add RFTDCharon to the mod list.
+# Remove it there again before anyone joins.
 # Mosaic rewrites Mods= in C:\Mosaic\pzdata\Server\MDS.ini every time it starts the server,
 # so a hand edit to that line is lost (seen 2026-12-06).
 
@@ -163,7 +167,10 @@ Get-Content C:\Mosaic\pzdata\server-console.txt -Wait | Select-String '[Charon]'
 Select-String -Path C:\Mosaic\pzdata\server-console.txt -Pattern '[Charon]','[RFTDCore] Charon' -SimpleMatch
 ```
 
-The lines each step expects are in `STEP1.md` and `STEP2.md`.
+Lines Charon prints after that point do reach the log: Glazier's `[Charon] on: glazier` and
+`[Charon] glazier: <tile> + ...` lines appear there (STEP3.md, seen 2026-12-07).
+
+The lines each step expects are in `STEP1.md`, `STEP2.md` and `STEP3.md`.
 
 ### Turning Charon off again
 

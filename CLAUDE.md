@@ -53,7 +53,7 @@ Lua file Charon's features touch (Core's `RDCharon.lua` and its callers). This f
 does not repeat their Lua rules. It adds the Java ones.
 
 The Mosaic test server is at `C:\Mosaic\ProjectZomboidDedicatedServer`
-(console log: `pzdata\server-console.txt`).
+(console log: `C:\Mosaic\pzdata\server-console.txt`; `C:\Mosaic\pzdata` is Mosaic's Zomboid folder).
 
 ---
 

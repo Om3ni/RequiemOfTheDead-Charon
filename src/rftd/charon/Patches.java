@@ -33,6 +33,7 @@ final class Patches implements ClassFileTransformer {
     static List<Patch> all() {
         List<Patch> list = new ArrayList<>();
         list.add(new LuaInitPatch());
+        list.add(new GlazierPatch());
         return list;
     }
 
@@ -72,6 +73,16 @@ final class Patches implements ClassFileTransformer {
             }
         }
         return current; // null = class left untouched
+    }
+
+    /**
+     * Turns an applied feature off at run time, from its hook's catch (CLAUDE.md section 2, case 3),
+     * and says so. Never throws: it is called from inside game code. Hooks check isOn first, so
+     * after this the feature's hook does nothing.
+     */
+    static void markOff(String feature, String reason) {
+        STATES.put(feature, "off: " + reason);
+        Agent.say("off: " + feature + " - " + reason);
     }
 
     /** True only when the feature's patch is applied. */
